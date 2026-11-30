@@ -1,1 +1,10 @@
-PS Z:\Projects\RoadDamage_AI> python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
+Cara Run Backend:
+1. PS Z:\.\venv\Scripts\Activate.ps1
+2. python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
+
+Cara Run Frontend:
+1. cd frontend
+2. npm run dev
+
+Link Backend : http://[IP_ADDRESS]/docs
+Link Frontend : http://localhost:5173/  

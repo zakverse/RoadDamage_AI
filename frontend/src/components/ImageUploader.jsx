@@ -1,9 +1,12 @@
 import React, { useRef, useState } from 'react';
-import { UploadCloud, Image as ImageIcon, Sliders, Play, RefreshCw, FileImage, Sparkles, Wand2, Camera } from 'lucide-react';
+import { UploadCloud, Image as ImageIcon, Sliders, Play, RefreshCw, FileImage, Sparkles, Wand2, Camera, WifiOff, CheckCircle2 } from 'lucide-react';
 
 export default function ImageUploader({
   imagePreview,
   selectedFile,
+  isSampleSelected = false,
+  isBackendOnline = false,
+  checkingStatus = false,
   onImageSelected,
   confidence,
   setConfidence,
@@ -20,6 +23,7 @@ export default function ImageUploader({
     if (file) {
       onImageSelected(file);
     }
+    e.target.value = '';
   };
 
   const handleDragOver = (e) => {
@@ -45,7 +49,7 @@ export default function ImageUploader({
       const response = await fetch(samplePath);
       const blob = await response.blob();
       const file = new File([blob], sampleName, { type: 'image/jpeg' });
-      onImageSelected(file);
+      onImageSelected(file, sampleName);
     } catch (err) {
       console.error('Failed to load sample image:', err);
     }
@@ -188,9 +192,14 @@ export default function ImageUploader({
 
         {/* Quick Sample Selector */}
         <div className="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-clay-border/60">
-          <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-heading font-bold text-slate-500 mb-2">
-            <Wand2 size={13} className="text-amber-500" />
-            <span>Or try sample test image:</span>
+          <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
+            <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-heading font-bold text-slate-500">
+              <Wand2 size={13} className="text-amber-500" />
+              <span>Or try sample test image:</span>
+            </div>
+            <span className="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-heading font-bold text-[10px]">
+              Works Offline
+            </span>
           </div>
           <div className="flex flex-wrap gap-1.5 sm:gap-2">
             <button
@@ -262,8 +271,22 @@ export default function ImageUploader({
         </div>
       </div>
 
-      {/* Action Button */}
-      <div className="mt-4 sm:mt-6">
+      {/* Action Button & Mode Notice */}
+      <div className="mt-4 sm:mt-6 space-y-2.5">
+        {selectedFile && !isBackendOnline && !checkingStatus && (
+          isSampleSelected ? (
+            <div className="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold flex items-center gap-2">
+              <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
+              <span>Sample Mode aktif — bisa dideteksi langsung tanpa menyalakan backend.</span>
+            </div>
+          ) : (
+            <div className="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-semibold flex items-center gap-2">
+              <WifiOff size={14} className="text-amber-600 shrink-0" />
+              <span>Backend offline — nyalakan server backend untuk foto di luar sample.</span>
+            </div>
+          )
+        )}
+
         <button
           id="detect-button"
           onClick={onDetect}

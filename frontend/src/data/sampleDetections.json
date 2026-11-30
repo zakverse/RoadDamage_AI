@@ -1,0 +1,243 @@
+{
+  "sample_pothole.jpg": {
+    "imagePath": "/samples/sample_pothole.jpg",
+    "width": 640,
+    "height": 360,
+    "detections": [
+      {
+        "class_id": 0,
+        "class_name": "pothole",
+        "confidence": 0.4861,
+        "bbox": [
+          302.96,
+          119.42,
+          345.28,
+          146.91
+        ]
+      },
+      {
+        "class_id": 0,
+        "class_name": "pothole",
+        "confidence": 0.4047,
+        "bbox": [
+          168.1,
+          166.46,
+          234.08,
+          208.87
+        ]
+      },
+      {
+        "class_id": 0,
+        "class_name": "pothole",
+        "confidence": 0.3973,
+        "bbox": [
+          224.25,
+          129.02,
+          289.48,
+          157.02
+        ]
+      },
+      {
+        "class_id": 1,
+        "class_name": "crack",
+        "confidence": 0.1957,
+        "bbox": [
+          583.3,
+          171.32,
+          640.0,
+          215.05
+        ]
+      },
+      {
+        "class_id": 0,
+        "class_name": "pothole",
+        "confidence": 0.1662,
+        "bbox": [
+          237.67,
+          129.62,
+          288.98,
+          151.84
+        ]
+      },
+      {
+        "class_id": 1,
+        "class_name": "crack",
+        "confidence": 0.1434,
+        "bbox": [
+          164.03,
+          143.76,
+          305.76,
+          218.97
+        ]
+      },
+      {
+        "class_id": 0,
+        "class_name": "pothole",
+        "confidence": 0.1411,
+        "bbox": [
+          252.53,
+          130.04,
+          288.96,
+          150.58
+        ]
+      },
+      {
+        "class_id": 0,
+        "class_name": "pothole",
+        "confidence": 0.1196,
+        "bbox": [
+          163.99,
+          164.7,
+          241.54,
+          233.9
+        ]
+      },
+      {
+        "class_id": 1,
+        "class_name": "crack",
+        "confidence": 0.1057,
+        "bbox": [
+          240.66,
+          75.6,
+          408.16,
+          155.42
+        ]
+      }
+    ]
+  },
+  "sample_crack_manhole.jpg": {
+    "imagePath": "/samples/sample_crack_manhole.jpg",
+    "width": 640,
+    "height": 360,
+    "detections": [
+      {
+        "class_id": 2,
+        "class_name": "manhole",
+        "confidence": 0.7124,
+        "bbox": [
+          168.89,
+          126.71,
+          293.29,
+          176.35
+        ]
+      },
+      {
+        "class_id": 1,
+        "class_name": "crack",
+        "confidence": 0.5805,
+        "bbox": [
+          112.28,
+          123.37,
+          517.18,
+          344.75
+        ]
+      },
+      {
+        "class_id": 1,
+        "class_name": "crack",
+        "confidence": 0.4865,
+        "bbox": [
+          268.78,
+          178.77,
+          494.02,
+          297.49
+        ]
+      },
+      {
+        "class_id": 1,
+        "class_name": "crack",
+        "confidence": 0.4601,
+        "bbox": [
+          171.06,
+          151.45,
+          566.29,
+          337.59
+        ]
+      },
+      {
+        "class_id": 0,
+        "class_name": "pothole",
+        "confidence": 0.2802,
+        "bbox": [
+          104.94,
+          137.45,
+          145.34,
+          169.44
+        ]
+      },
+      {
+        "class_id": 2,
+        "class_name": "manhole",
+        "confidence": 0.2567,
+        "bbox": [
+          264.02,
+          168.39,
+          322.62,
+          194.2
+        ]
+      },
+      {
+        "class_id": 1,
+        "class_name": "crack",
+        "confidence": 0.1221,
+        "bbox": [
+          420.56,
+          172.77,
+          576.53,
+          250.44
+        ]
+      },
+      {
+        "class_id": 0,
+        "class_name": "pothole",
+        "confidence": 0.1116,
+        "bbox": [
+          238.77,
+          125.02,
+          288.65,
+          151.97
+        ]
+      }
+    ]
+  },
+  "sample_road.jpg": {
+    "imagePath": "/samples/sample_road.jpg",
+    "width": 640,
+    "height": 360,
+    "detections": [
+      {
+        "class_id": 0,
+        "class_name": "pothole",
+        "confidence": 0.6624,
+        "bbox": [
+          360.2,
+          190.48,
+          408.39,
+          216.65
+        ]
+      },
+      {
+        "class_id": 1,
+        "class_name": "crack",
+        "confidence": 0.1515,
+        "bbox": [
+          0.0,
+          98.07,
+          108.05,
+          243.19
+        ]
+      },
+      {
+        "class_id": 0,
+        "class_name": "pothole",
+        "confidence": 0.1302,
+        "bbox": [
+          0.0,
+          138.38,
+          48.23,
+          174.35
+        ]
+      }
+    ]
+  }
+}

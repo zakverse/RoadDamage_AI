@@ -10,6 +10,7 @@ import ModelInfo from './components/ModelInfo';
 import FinalCTA from './components/FinalCTA';
 import Footer from './components/Footer';
 import { AlertCircle, X, Sparkles } from 'lucide-react';
+import { hasOfflineSample, runOfflineSampleDetection } from './utils/sampleInference';
 
 // Mengambil API Base URL:
 // - Jika VITE_API_URL didefinisikan (misal: "https://backend.onrender.com"), gunakan URL tersebut.
@@ -22,6 +23,7 @@ const PREDICT_URL = API_BASE_URL ? `${API_BASE_URL}/predict` : '/api/predict';
 
 export default function App() {
   const [selectedFile, setSelectedFile] = useState(null);
+  const [selectedSampleKey, setSelectedSampleKey] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
   const [confidence, setConfidence] = useState(0.25);
   const [isLoading, setIsLoading] = useState(false);
@@ -53,7 +55,7 @@ export default function App() {
     return () => clearInterval(interval);
   }, []);
 
-  const handleImageSelected = (file) => {
+  const handleImageSelected = (file, sampleKey = null) => {
     if (!file) return;
 
     // Validasi tipe file citra
@@ -68,17 +70,46 @@ export default function App() {
       return;
     }
 
+    if (imagePreview && imagePreview.startsWith('blob:')) {
+      URL.revokeObjectURL(imagePreview);
+    }
+
     setSelectedFile(file);
+    setSelectedSampleKey(sampleKey);
     setImagePreview(URL.createObjectURL(file));
     setResult(null);
     setErrorMessage(null);
   };
 
+  const runSamplePrediction = async () => {
+    const offlineResult = await runOfflineSampleDetection(
+      selectedSampleKey,
+      confidence,
+      imagePreview
+    );
+    setResult(offlineResult);
+  };
+
   const handleDetect = async () => {
     if (!selectedFile) return;
 
+    const canUseOfflineSample = hasOfflineSample(selectedSampleKey);
+
     setIsLoading(true);
     setErrorMessage(null);
+
+    // Jika gambar berasal dari sample dan backend offline, jalankan inferensi sample lokal
+    if (canUseOfflineSample && !isBackendOnline) {
+      try {
+        await runSamplePrediction();
+      } catch (err) {
+        console.error('Offline sample detection error:', err);
+        setErrorMessage('Gagal memuat hasil deteksi sample secara offline.');
+      } finally {
+        setIsLoading(false);
+      }
+      return;
+    }
 
     const formData = new FormData();
     formData.append('file', selectedFile);
@@ -98,19 +129,42 @@ export default function App() {
 
       if (!response.ok) {
         const errData = await response.json().catch(() => ({}));
-        throw new Error(errData.detail || `Server mengembalikan status HTTP ${response.status}`);
+        const httpError = new Error(
+          errData.detail || `Server mengembalikan status HTTP ${response.status}`
+        );
+        httpError.isHttpError = true;
+        throw httpError;
       }
 
       const data = await response.json();
+      setIsBackendOnline(true);
       setResult(data);
     } catch (error) {
       clearTimeout(timeoutId);
       console.error('Detection error:', error);
+
+      if (error.isHttpError) {
+        setErrorMessage(error.message);
+        return;
+      }
+
+      // Fallback otomatis ke mode offline jika gambar adalah sample dan koneksi backend gagal
+      if (canUseOfflineSample && error.name !== 'AbortError') {
+        try {
+          setIsBackendOnline(false);
+          await runSamplePrediction();
+          return;
+        } catch (offlineErr) {
+          console.error('Offline sample fallback error:', offlineErr);
+        }
+      }
+
       if (error.name === 'AbortError') {
         setErrorMessage('Waktu proses habis (timeout 30 detik). Server membutuhkan waktu lebih lama untuk memproses gambar.');
       } else {
+        setIsBackendOnline(false);
         setErrorMessage(
-          error.message || 'Gagal terhubung ke backend API. Pastikan server backend sedang aktif dan dapat diakses.'
+          'Gagal terhubung ke backend API. Untuk foto di luar sample, harap nyalakan server backend terlebih dahulu (gambar sample tetap bisa dicoba tanpa backend).'
         );
       }
     } finally {
@@ -119,7 +173,11 @@ export default function App() {
   };
 
   const handleReset = () => {
+    if (imagePreview && imagePreview.startsWith('blob:')) {
+      URL.revokeObjectURL(imagePreview);
+    }
     setSelectedFile(null);
+    setSelectedSampleKey(null);
     setImagePreview(null);
     setResult(null);
     setErrorMessage(null);
@@ -179,6 +237,9 @@ export default function App() {
               <ImageUploader
                 imagePreview={imagePreview}
                 selectedFile={selectedFile}
+                isSampleSelected={hasOfflineSample(selectedSampleKey)}
+                isBackendOnline={isBackendOnline}
+                checkingStatus={checkingStatus}
                 onImageSelected={handleImageSelected}
                 confidence={confidence}
                 setConfidence={setConfidence}

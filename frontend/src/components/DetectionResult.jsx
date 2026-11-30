@@ -139,7 +139,11 @@ export default function DetectionResult({
 
           {/* Watermark Tag */}
           <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 bg-black/60 backdrop-blur-md px-2.5 sm:px-3 py-1 rounded-xl text-white font-heading font-bold text-[10px] sm:text-xs border border-white/20">
-            {showOriginal ? 'Original Image' : 'YOLOv8 Annotated'}
+            {showOriginal
+              ? 'Original Image'
+              : result.source === 'offline-sample'
+              ? 'YOLOv8 Sample (Offline)'
+              : 'YOLOv8 Annotated'}
           </div>
         </div>
 
