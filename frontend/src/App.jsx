@@ -37,8 +37,10 @@ export default function App() {
     try {
       setCheckingStatus(true);
       const res = await fetch(HEALTH_URL);
-      if (res.ok) {
-        setIsBackendOnline(true);
+      const contentType = res.headers.get('content-type') || '';
+      if (res.ok && contentType.includes('application/json')) {
+        const data = await res.json().catch(() => null);
+        setIsBackendOnline(data?.status === 'ok');
       } else {
         setIsBackendOnline(false);
       }
@@ -98,8 +100,8 @@ export default function App() {
     setIsLoading(true);
     setErrorMessage(null);
 
-    // Jika gambar berasal dari sample dan backend offline, jalankan inferensi sample lokal
-    if (canUseOfflineSample && !isBackendOnline) {
+    // Untuk gambar sample, selalu jalankan deteksi lokal tanpa bergantung pada backend
+    if (canUseOfflineSample) {
       try {
         await runSamplePrediction();
       } catch (err) {
@@ -146,17 +148,6 @@ export default function App() {
       if (error.isHttpError) {
         setErrorMessage(error.message);
         return;
-      }
-
-      // Fallback otomatis ke mode offline jika gambar adalah sample dan koneksi backend gagal
-      if (canUseOfflineSample && error.name !== 'AbortError') {
-        try {
-          setIsBackendOnline(false);
-          await runSamplePrediction();
-          return;
-        } catch (offlineErr) {
-          console.error('Offline sample fallback error:', offlineErr);
-        }
       }
 
       if (error.name === 'AbortError') {
