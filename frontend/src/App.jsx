@@ -9,6 +9,7 @@ import DamageTypes from './components/DamageTypes';
 import ModelInfo from './components/ModelInfo';
 import FinalCTA from './components/FinalCTA';
 import Footer from './components/Footer';
+import BackgroundDecorations from './components/BackgroundDecorations';
 import { AlertCircle, X, Sparkles } from 'lucide-react';
 import { hasOfflineSample, runOfflineSampleDetection } from './utils/sampleInference';
 
@@ -175,7 +176,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F6F0] flex flex-col selection:bg-brand-green-light selection:text-brand-green-dark">
+    <div className="relative min-h-screen bg-[#F8F6F0] clay-bg-pattern flex flex-col overflow-x-clip selection:bg-brand-green-light selection:text-brand-green-dark">
+      {/* Ambient Background Decorations */}
+      <BackgroundDecorations />
+
       {/* 1. Navigation Bar */}
       <Header
         isBackendOnline={isBackendOnline}
@@ -183,7 +187,7 @@ export default function App() {
         onCheckHealth={checkHealth}
       />
 
-      <main className="flex-grow">
+      <main className="relative z-10 flex-grow">
         {/* 2. Hero Section */}
         <Hero />
 

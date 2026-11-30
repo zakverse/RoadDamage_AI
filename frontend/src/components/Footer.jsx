@@ -3,7 +3,7 @@ import logoImg from '../logo.png';
 
 export default function Footer() {
   return (
-    <footer className="w-full max-w-7xl mx-auto px-3 sm:px-6 pt-8 sm:pt-10 pb-12 sm:pb-16 border-t-2 border-clay-border/80 mt-8 sm:mt-12">
+    <footer className="relative z-10 w-full max-w-7xl mx-auto px-3 sm:px-6 pt-8 sm:pt-10 pb-12 sm:pb-16 border-t-2 border-clay-border/80 mt-8 sm:mt-12">
       <div className="flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6 text-center md:text-left">
         
         {/* Brand info */}

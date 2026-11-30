@@ -170,6 +170,34 @@ h1, h2, h3, h4, h5, h6 {
   animation: soft-pulse 2.5s ease-in-out infinite;
 }
 
+@keyframes float-drift {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+  33% { transform: translate(6px, -10px) rotate(2deg); }
+  66% { transform: translate(-5px, -4px) rotate(-1.5deg); }
+}
+
+.animate-float-drift {
+  animation: float-drift 8s ease-in-out infinite;
+}
+
+.animate-float-slow-lg {
+  animation: float-slow 6.5s ease-in-out infinite;
+}
+
+.animate-float-reverse-lg {
+  animation: float-reverse 7.5s ease-in-out infinite;
+}
+
+/* Subtle drafting dot-grid texture over warm clay cream */
+.clay-bg-pattern {
+  background-color: #F8F6F0;
+  background-image:
+    radial-gradient(rgba(180, 170, 148, 0.38) 1.3px, transparent 1.3px),
+    radial-gradient(rgba(16, 185, 129, 0.14) 1.3px, transparent 1.3px);
+  background-size: 28px 28px, 56px 56px;
+  background-position: 0 0, 14px 14px;
+}
+
 /* Custom Range Slider */
 input[type=range].clay-slider {
   -webkit-appearance: none;
